@@ -1,0 +1,310 @@
+Alice In Cradle
+
+ver 0.27 (250201)
+========== 1.はじめに ==========
+
+当ゲームを18歳未満の方がプレイする場合、
+または動画配信サービス等で配信を行う場合は、
+「センシティブモード」をオンにして下さい。
+
+当ゲームで描かれる一部の過激な行動は
+現実で行うと厳しく罰せられます。
+これを読んでいるスライムやマタンゴの皆様は
+錬金術師の少女に無闇に卵を産み付けないよう
+気をつけましょう。
+
+主人公のノエルは15歳という設定ですが、
+この世界の1年は440日周期のため
+我々の世界における18歳以上です。
+
+Mac版での起動について、「開発元を検証できないため開けません」
+と表示が出た場合は Control + クリックで
+メニューから当アプリケーションを開くと起動できます。
+また、「壊れています」と表示された場合は、
+同梱の 「壊れているので開けません」を無効化.txt を参照して下さい。
+
+========== 2.ゲームの目的 ==========
+
+冒険をし、マップを探索しましょう。
+現在( ver0.27 )のバージョンで探索できる森エリアの踏破率／宝箱取得率を
+100%にすると当バージョンを遊び尽くしたと
+言えるのではないかと思います。
+ver0.27では街エリアのシナリオの途中まで遊ぶことができます。
+
+
+========== 3.操作方法 ==========
+
+キーボード、コントローラの設定は初期設定時ものです。
+オプションの「キーコンフィグ」から調整できます。
+
+キーボード矢印 / コントローラスティック ... 移動
+キーボードZ / コントローラ3 ... 弱攻撃
+キーボードX / コントローラ2 ... 魔法詠唱（長押し）
+キーボード左シフト / コントローラ6 ... シールド（押しながら左右で回避行動）
+キーボードA / コントローラ5 ... マップ
+キーボードD / コントローラ8 ... アイテム
+キーボードESC / コントローラ4 ... メニュー
+
+ゲームパッドで遊ぶ際は、最初にキーコンフィグで
+4とか5とかのラベルがついている入力操作を
+馴染み深い名前(R1とかR2とか)に変えると
+遊びやすくなると思います。
+
+
+========== 4.配信について ==========
+
+当ゲームは自由に配信／動画を共有いただいてOKです！
+R-18配信ができないプラットフォーム上の場合は
+健全モードをオンにして配信するようお気をつけ下さい。
+
+リンクを貼る場合は以下のどちらかに宜しくお願いします。
+
+ななめはっちゃー Fantia
+https://fantia.jp/fanclubs/24531
+
+ななめはっちゃー Ci-en
+https://ci-en.dlsite.com/creator/12611
+
+また、当ゲームへの感想、バグ報告、応援イラストなどなど…を
+SNSに投稿するときはタグ #AliceInCradle がおすすめです。
+
+========== 5.セーブデータについて ==========
+
+セーブデータ、ログファイルの場所 (***.aicsave)
+macOS		 ~/Library/Application Support/com.NanameHacha.AliceInCradle
+	または ~/Library/Application Support/NanameHacha/AliceInCradle/
+Windows	 %USERPROFILE%\AppData\LocalLow\NanameHacha\AliceInCradle
+
+または、タイトルのロード画面右上のボタンをクリックすると
+Finder／Explorerで上記ディレクトリを開くことができます。
+
+不具合が起きて起動できなくなった場合は、このディレクトリ内の
+config.cfg を削除して下さい
+( config.cfg を削除してもセーブデータには影響ありません )
+セーブデータを削除する場合は同ディレクトリ内の
+savedata_XX.aicsave を削除して下さい。
+
+また、ver0.09版のセーブデータは
+動作保証外となります。
+
+========== 6.バグ報告について ==========
+
+エラーが発生したとき、次のプレイで
+「前回のプレイで、エラーログが生成されています。」
+というダイアログが表示されることがあります。
+このエラーログは、上記ディレクトリ内の Logs に入っています。
+
+バグ報告に関して、公式 Discord に
+・バグの発生したセーブデータ（必要なら）
+・該当のログファイル（プレイを開始した日時のもの、）
+を添えてメッセージをお送り下さると、大変開発が捗ります。
+
+https://go.aliceincradle.com/discord
+
+========== About localization ==========
+
+(macOS)
+AliceInCradle.app/Contents/Resources/Data/StreamingAssets/localization/
+
+(Windows)
+AliceInCradle_Data/StreamingAssets/localization/
+
+========== スタッフ,協力 ==========
+
+ディレクター、ピクセルアート、演出、シナリオ、ゲームデザイン:
+ひなゆあ 
+@hinayua_r18
+
+プログラム、コンセプトアート、ピクセルアート、イラスト、サウンドデザイン、一部翻訳、かわいいVTuber宣伝担当:
+橋野みずは 
+@HashinoMizuha
+
+えっちシーンシナリオ:
+T_Miyabi
+@T_Miyabi
+
+キャラクターデザイン: 
+レヴィガータ: ふた 
+@futausa155
+プリムラ: すなぷあ 
+@sunapua3
+イクシャ: せきらあめ 
+@sekira_ame
+ナイチンゲール: 彩月わくら 
+@Aliceblue_tea
+他: ひなゆあ 
+
+エネミーデザイン:
+橋野みずは
+
+ピクセルアート素材:
+Szadi art.
+https://szadiart.itch.io/
+
+Shop Pack ほか by Captainskeleto
+https://captainskolot.itch.io/shop-pack
+
+City - Game Tileset by ludicarts
+https://ludicarts.itch.io/city-game-tileset
+
+立ち絵用エモーション素材:
+スタジオデムサト
+https://demsato.booth.pm/items/3122939
+
+
+シルエット素材:
+https://booth.pm/ja/items/3052944
+
+
+
+背景素材:
+カラー_背景素材集37(大学) - 背景倉庫
+https://haikeisouko.com
+
+音楽制作:
+An-Fillnote @an_fillnote
+ginkiha @ginkiha
+rN @rn_dtm
+ああああ @q07a_
+ひなゆあ
+
+音楽素材:
+Ramine 
+https://2ram.com/
+
+Musmus
+https://musmus.main.jp
+
+ayato sound create
+http://ayatosound.blogspot.com
+
+びーみゅ
+http://beemyu.com
+
+効果音: 
+魔王魂
+https://maoudamashii.jokersounds.com/
+
+ザ・マッチメイカァズ
+http://osabisi.sakura.ne.jp/m2/
+
+効果音源3
+http://koukaongen.com/
+
+ちょい音
+http://www.heavenlyblue.info/se_free/
+
+効果音工房
+https://umipla.com/
+
+和風掛け声 - コドモサイズクリエイション
+https://kodomosize.net/?p=2447
+
+OtoLogic
+https://otologic.jp/
+
+牛の鳴き声サウンド素材
+https://commons.nicovideo.jp/works/nc186892
+https://commons.nicovideo.jp/works/nc301091
+
+都会の繁華街のガヤ - Causality Sound
+https://dova-s.jp/se/play841.html
+
+体験版キャラクターボイス:
+Honey Drop (ノエル・コルネール)
+Japanese Anime Voices Character F14 (イクシャ)
+橋野みずは (モンスター)
+
+フォント: 
+ULTIMUS SERIF - VPcreativeshop
+ロゴたいぷゴシック - フォントな
+うつくしフォント - フロップデザイン
+KSO闘龍
+Aadhunik
+
+CabinCindensed-Bold
+Copyright (c) 2011, Pablo Impallari (www.impallari.com|impallari@gmail.com),
+Copyright (c) 2011, Igino Marini. (www.ikern.com|mail@iginomarini.com),
+with Reserved Font Names "Cabin" and "Cabin Condensed".
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+"源ノ明朝" licensed under the SIL Open Font License
+https://source.typekit.com/source-han-serif/
+
+"源泉丸ゴシック" licensed under the SIL Open Font License
+https://github.com/ButTaiwan/gensen-font
+
+나눔스퀘어, 나눔명조 (韓国語用フォント)
+https://hangeul.naver.com
+
+
+ver0.09〜 英語版ローカライズ(English Localization):
+rN @rn_dtm
+Flanticia
+Wyrd
+
+ver0.27版 韓国語版ローカライズ(fansub):
+@Cilloom, @UW_DRKor (監修)
+
+ver0.27版 繁体中文版ローカライズ(fansub):
+@zelda05151
+.N.
+
+ver0.27版 簡体中文版ローカライズ(fansub):
+感谢译者@rolling_badger, 
+@szsrkirby, Phenix02,
+@kokonoekyu, @Chiyuki34885962
+TsurukawaAkari, Cat in Cradle (@likaiqi16),
+扁尖笋, 哥哥我欧尼酱, 克劳恩Peace, Éphemeral
+
+ver0.09版 タイ語版ローカライズ(fansub):
+@MKN_Makuno
+
+デバッグ協力:
+N-second @NSecond14
+Suzu @_iu__ui_
+.N.
+Tsurukawa
+@zelda05151
+@Cilloom
+二萌xEvan
+
+スペシャルサンクス: 
+Spine - esoteric software
+http://ja.esotericsoftware.com/
+
+4ASCEND オンライン対応: Photon Fusion 2
+https://www.photonengine.com/ja-jp/fusion
+
+このソフトウェアには、（株）ＣＲＩ・ミドルウェアの「CRIWARE (TM)」が使用されています。
+英語	Powered by "CRIWARE".CRIWARE is a trademark of CRI Middleware Co., Ltd.
+https://game.criware.jp/products/adx2-le/
+
+Lightweight Book - guineaLion
+
+StandaloneFileBrowser - gkngkc
+https://github.com/gkngkc/UnityStandaloneFileBrowser/tree/master
+
+PixelPerfectCamera - GGEZ
+
+SVGMeshUtility - beinteractive Tweak
+https://github.com/beinteractive/SVGMeshUnity
+
+Unity Fire Shader - Minions Art
+https://www.patreon.com/posts/quick-game-art-17021975
+
+GlitchShader - RAKURAI WORKS
+https://rakuraiworks.booth.pm/items/1801380
+
+迫力ある心臓音 - Mega Music Network (c) 2008-2025 FlareWorks Inc.
+https://www.megamusicsound.com/
+
+サーバーメンテナンス: Cicini
+
+配信を見てくださったみずはーずの皆様
+Fantia / Ci-en の支援者の皆様
+
+制作／著作
+Copyright (c) 2020- ななめはっちゃー ( @hinayua_r18 / @HashinoMizuha )

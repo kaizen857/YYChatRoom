@@ -1,0 +1,300 @@
+package com.yychat.client.view;
+
+import com.yychat.client.ClientMain;
+import com.yychat.client.service.AvatarService;
+import com.yychat.common.model.Constant;
+import com.yychat.common.model.ServiceResponse;
+
+import javax.swing.*;
+import java.awt.*;
+import java.io.File;
+
+/**
+ * 头像选择器对话框
+ * 支持从默认头像中选择和上传自定义头像
+ */
+public class AvatarSelector extends JDialog {
+    private String selectedAvatarPath = "0.jpg"; // 默认选中的头像
+    private JLabel previewLabel;
+    private JButton confirmButton;
+    private JButton cancelButton;
+    private JButton uploadButton;
+    private JPanel defaultAvatarsPanel;
+    private static final long MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+    // 默认头像文件名
+    private static final String[] DEFAULT_AVATARS = {
+            "0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"
+    };
+    private final MyInfo parent;
+
+    public AvatarSelector(Frame parent) {
+        super(parent, "选择头像", true);
+        this.parent = (MyInfo) parent;
+        initializeComponents();
+        layoutComponents();
+        setupEventListeners();
+    }
+
+    /**
+     * 初始化组件
+     */
+    private void initializeComponents() {
+        setSize(500, 400);
+        setLocationRelativeTo(getParent());
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+        // 创建预览标签
+        previewLabel = new JLabel();
+        previewLabel.setPreferredSize(new Dimension(80, 80));
+        previewLabel.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+        previewLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        // 创建默认头像面板
+        defaultAvatarsPanel = new JPanel(new GridLayout(2, 3, 10, 10));
+        loadDefaultAvatars();
+
+        // 创建按钮
+        confirmButton = new JButton("确定");
+        cancelButton = new JButton("取消");
+        uploadButton = new JButton("上传自定义头像");
+
+        // 设置初始预览
+        updatePreview(selectedAvatarPath);
+    }
+
+    /**
+     * 布局组件
+     */
+    private void layoutComponents() {
+        setLayout(new BorderLayout());
+
+        // 顶部：标题和预览
+        JPanel topPanel = new JPanel(new BorderLayout());
+        JPanel titlePanel = new JPanel();
+        titlePanel.add(new JLabel("请选择您的头像:", SwingConstants.CENTER));
+
+        JPanel previewPanel = new JPanel(new BorderLayout());
+        previewPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        JLabel previewTitleLabel = new JLabel("预览:");
+        previewTitleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        previewPanel.add(previewTitleLabel, BorderLayout.NORTH);
+        previewPanel.add(previewLabel, BorderLayout.CENTER);
+
+        topPanel.add(titlePanel, BorderLayout.NORTH);
+        topPanel.add(previewPanel, BorderLayout.CENTER);
+
+        // 中间：默认头像网格
+        JPanel centerPanel = new JPanel(new BorderLayout());
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        JLabel defaultAvatarsLabel = new JLabel("默认头像:");
+        defaultAvatarsLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        centerPanel.add(defaultAvatarsLabel, BorderLayout.NORTH);
+        centerPanel.add(new JScrollPane(defaultAvatarsPanel), BorderLayout.CENTER);
+
+        // 底部：按钮
+        JPanel bottomPanel = new JPanel(new FlowLayout());
+        bottomPanel.add(uploadButton);
+        bottomPanel.add(Box.createHorizontalStrut(50)); // 间距
+        bottomPanel.add(confirmButton);
+        bottomPanel.add(cancelButton);
+
+        add(topPanel, BorderLayout.NORTH);
+        add(centerPanel, BorderLayout.CENTER);
+        add(bottomPanel, BorderLayout.SOUTH);
+    }
+
+    /**
+     * 加载默认头像
+     */
+    private void loadDefaultAvatars() {
+        for (int i = 0; i < DEFAULT_AVATARS.length; i++) {
+            final String avatarPath = DEFAULT_AVATARS[i];
+            JPanel avatarPanel = new JPanel(new BorderLayout());
+            avatarPanel.setBorder(BorderFactory.createLineBorder(
+                    avatarPath.equals(selectedAvatarPath) ? Color.BLUE : Color.GRAY));
+
+            try {
+                ImageIcon icon = new ImageIcon(Constant.DEFAULT_AVATAR_PATH + avatarPath);
+                // 缩放头像到合适大小
+                Image scaledImage = icon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
+                ImageIcon scaledIcon = new ImageIcon(scaledImage);
+
+                JLabel avatarLabel = new JLabel(scaledIcon);
+                avatarLabel.setHorizontalAlignment(SwingConstants.CENTER);
+                avatarPanel.add(avatarLabel, BorderLayout.CENTER);
+
+                // 添加点击事件
+                avatarPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+                    @Override
+                    public void mouseClicked(java.awt.event.MouseEvent e) {
+                        selectAvatar(Constant.DEFAULT_AVATAR_PATH + avatarPath);
+                    }
+
+                    @Override
+                    public void mouseEntered(java.awt.event.MouseEvent e) {
+                        avatarPanel.setBorder(BorderFactory.createLineBorder(Color.ORANGE));
+                    }
+
+                    @Override
+                    public void mouseExited(java.awt.event.MouseEvent e) {
+                        avatarPanel.setBorder(BorderFactory.createLineBorder(
+                                avatarPath.equals(selectedAvatarPath) ? Color.BLUE : Color.GRAY));
+                    }
+                });
+
+                defaultAvatarsPanel.add(avatarPanel);
+
+            } catch (Exception e) {
+                System.err.println("无法加载默认头像: " + avatarPath);
+                // 创建占位符
+                JLabel placeholder = new JLabel("图片\n" + (i + 1));
+                placeholder.setHorizontalAlignment(SwingConstants.CENTER);
+                placeholder.setPreferredSize(new Dimension(60, 60));
+                placeholder.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+                defaultAvatarsPanel.add(placeholder);
+            }
+        }
+    }
+
+    /**
+     * 选择头像
+     */
+    private void selectAvatar(String avatarPath) {
+        selectedAvatarPath = avatarPath;
+        updatePreview(avatarPath);
+
+        // 更新面板边框
+        updateAvatarPanelBorders();
+    }
+
+    /**
+     * 更新头像面板边框
+     */
+    private void updateAvatarPanelBorders() {
+        Component[] components = defaultAvatarsPanel.getComponents();
+        for (int i = 0; i < components.length; i++) {
+            if (components[i] instanceof JPanel) {
+                JPanel panel = (JPanel) components[i];
+                String avatarPath = Constant.DEFAULT_AVATAR_PATH + DEFAULT_AVATARS[i];
+                panel.setBorder(BorderFactory.createLineBorder(
+                        avatarPath.equals(selectedAvatarPath) ? Color.BLUE : Color.GRAY));
+            }
+        }
+    }
+
+    /**
+     * 更新预览
+     */
+    private void updatePreview(String avatarPath) {
+        try {
+            ImageIcon icon = new ImageIcon(avatarPath);
+            // 缩放头像到预览大小
+            Image scaledImage = icon.getImage().getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+            previewLabel.setIcon(new ImageIcon(scaledImage));
+        } catch (Exception e) {
+            previewLabel.setText("预览\n失败");
+            System.err.println("无法显示头像预览: " + avatarPath);
+        }
+    }
+
+    /**
+     * 设置事件监听器
+     */
+    private void setupEventListeners() {
+        confirmButton.addActionListener(e -> onConfirm());
+
+        cancelButton.addActionListener(e -> onCancel());
+
+        uploadButton.addActionListener(e -> onUploadAvatar());
+    }
+
+    /**
+     * 确认选择
+     */
+    private void onConfirm() {
+        // 发送头像更新消息到服务器
+        sendAvatarUpdateToServer();
+        dispose();
+        parent.updateAvatar();
+    }
+
+    /**
+     * 取消选择
+     */
+    private void onCancel() {
+        dispose();
+    }
+
+    /**
+     * 上传自定义头像
+     */
+    private void onUploadAvatar() {
+        String avatarPath = AvatarService.handelSelectAvatarButton(this, "选择用户头像");
+        try {
+            if (avatarPath != null) {
+                selectedAvatarPath = avatarPath;
+                updatePreview(selectedAvatarPath);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this,
+                    "头像选择失败：" + e.getLocalizedMessage(),
+                    "头像选择失败",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    /**
+     * 发送头像更新到服务器
+     */
+    private void sendAvatarUpdateToServer() {
+        try {
+            File avatarFile = new File(selectedAvatarPath);
+            if (!avatarFile.exists()) {
+                JOptionPane.showMessageDialog(this,
+                        "请选择需要上传的头像",
+                        "头像更新失败",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            ServiceResponse<?> response = AvatarService.getInstance().updateAvatarToServer(selectedAvatarPath);
+            if (!response.isSuccess()) {
+                JOptionPane.showMessageDialog(this,
+                        "头像上传失败: " + response.getMessage(),
+                        "头像更新失败",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            AvatarService.updateUserAvatar(ClientMain.getCurrentUserName(), selectedAvatarPath);
+
+            JOptionPane.showMessageDialog(this,
+                    "头像更新成功",
+                    "更新成功",
+                    JOptionPane.INFORMATION_MESSAGE);
+            ClientMain.getCurrentUser().setAvatarPath(selectedAvatarPath);
+            updatePreview(selectedAvatarPath);
+        } catch (Exception e) {
+            System.err.println("发送头像更新失败: " + e.getMessage());
+            JOptionPane.showMessageDialog(this,
+                    "头像更新失败，请稍后重试。",
+                    "更新失败",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    /**
+     * 获取选中的头像路径
+     */
+    public String getSelectedAvatarPath() {
+        return selectedAvatarPath;
+    }
+
+    /**
+     * 显示对话框并返回选择结果
+     */
+    public String showDialogAndGetResult() {
+        setVisible(true);
+        return selectedAvatarPath;
+    }
+
+}
